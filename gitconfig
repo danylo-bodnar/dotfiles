@@ -1,0 +1,74 @@
+[user]
+    name = Danylo Bodnar
+    email = danylobodnar96@gmail.com
+
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[diff]
+	tool = nvimdiff
+	colorMoved = default
+
+[difftool]
+    prompt = false
+
+[pull]
+	rebase = true
+
+[rebase]
+	autosquash = true
+	autostash = true
+
+[push]
+	default = current
+
+[fetch]
+	prune = true
+
+[alias]
+	# Status
+	st = status -sb
+
+	# Branches
+	br = branch
+	sw = switch
+
+	# Commits
+	ci = commit
+	amend = commit --amend --no-edit
+	reword = commit --amend
+	fixup = commit --fixup
+
+	# History
+	lg = log --graph --decorate --oneline --all
+	last = log -1
+	refl = reflog --date=relative --pretty=format:'%C(auto)%h %gs %C(green)(%cr)%C(reset)'
+
+	# Working tree
+	unstage = restore --staged
+
+	# Recovery
+	undo = reset --soft HEAD~1
+
+	# Repository
+	root = rev-parse --show-toplevel
+
+	# Compare with upstream
+	incoming = log HEAD..@{upstream}
+    outgoing = log @{upstream}..HEAD
+
+[delta]
+	navigate = true
+	light = false
+	side-by-side = false
+	features = corvus
+	wrap-max-lines = unlimited
+
+[merge]
+    conflictstyle = diff3
+
+[include]
+	path = ~/delta-themes.gitconfig

@@ -1,0 +1,13 @@
+Music/
+Pictures/
+Movies/
+Library/
+.DS_Store
+.Trashes
+.Spotlight-V100
+.cache/
+.npm/
+.nuget/
+.dotnet/
+.zsh_sessions/
+.zcompdump*
