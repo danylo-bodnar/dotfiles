@@ -33,6 +33,15 @@ return {
 		config = function()
 			local xeno = require("xeno")
 
+			-- Don't touch Ghostty at all, theme should only affect nvim
+			xeno.setup({
+				integrations = {
+					ghostty = {
+						enabled = false,
+					},
+				},
+			})
+
 			-- Rosé Pine palette
 			local rp = {
 				base = "#000000", -- pure black instead of stock #191724

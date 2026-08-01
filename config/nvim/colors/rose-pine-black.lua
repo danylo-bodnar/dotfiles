@@ -17,27 +17,47 @@ require("xeno").setup({
   purple = "#c4a7e7",
   cyan = "#9ccfd8",
   _custom_colors = {
+    rose = "#ebbcba",
+    foam = "#9ccfd8",
+    overlay = "#26233a",
     muted = "#6e6a86",
-    gold = "#f6c177",
     pine = "#31748f",
+    gold = "#f6c177",
+    love = "#eb6f92",
     subtle = "#908caa",
     surface = "#1f1d2e",
-    overlay = "#26233a",
-    highlight_med = "#403d52",
-    rose = "#ebbcba",
+    highlight_low = "#21202e",
     base = "#000000",
     highlight_high = "#524f67",
-    iris = "#c4a7e7",
-    highlight_low = "#21202e",
+    highlight_med = "#403d52",
     text = "#e0def4",
-    foam = "#9ccfd8",
-    love = "#eb6f92"
+    iris = "#c4a7e7"
   },
   decorations = {
     borders = true
   },
   highlights = {
     editor = {
+      SpellRare = {
+        undercurl = true,
+        sp = "#c4a7e7"
+      },
+      SpellLocal = {
+        undercurl = true,
+        sp = "#9ccfd8"
+      },
+      SpellCap = {
+        undercurl = true,
+        sp = "#f6c177"
+      },
+      SpellBad = {
+        undercurl = true,
+        sp = "#eb6f92"
+      },
+      DiffText = {
+        fg = "#ebbcba",
+        bg = "#403d52"
+      },
       DiffDelete = {
         fg = "#eb6f92",
         bg = "#21202e"
@@ -86,9 +106,8 @@ require("xeno").setup({
       NonText = {
         fg = "#524f67"
       },
-      Substitute = {
-        fg = "#000000",
-        bg = "#eb6f92"
+      ErrorMsg = {
+        fg = "#eb6f92"
       },
       CurSearch = {
         fg = "#000000",
@@ -151,8 +170,9 @@ require("xeno").setup({
       PmenuThumb = {
         bg = "#524f67"
       },
-      PmenuSbar = {
-        bg = "#1f1d2e"
+      Title = {
+        fg = "#ebbcba",
+        bold = true
       },
       PmenuSel = {
         fg = "#e0def4",
@@ -166,8 +186,8 @@ require("xeno").setup({
         fg = "#6e6a86"
       },
       MatchParen = {
-        bold = true,
-        fg = "#31748f"
+        fg = "#31748f",
+        bold = true
       },
       VisualNOS = {
         bg = "#403d52"
@@ -186,8 +206,8 @@ require("xeno").setup({
       },
       CursorLineNr = {
         bold = true,
-        fg = "#e0def4",
-        bg = "#000000"
+        bg = "#000000",
+        fg = "#e0def4"
       },
       LineNr = {
         fg = "#6e6a86",
@@ -197,9 +217,8 @@ require("xeno").setup({
         fg = "#000000",
         bg = "#000000"
       },
-      FloatTitle = {
-        fg = "#ebbcba",
-        bg = "#1f1d2e"
+      WarningMsg = {
+        fg = "#f6c177"
       },
       FloatBorder = {
         fg = "#524f67",
@@ -213,8 +232,9 @@ require("xeno").setup({
         fg = "#e0def4",
         bg = "#000000"
       },
-      WarningMsg = {
-        fg = "#f6c177"
+      DiagnosticVirtualTextHint = {
+        fg = "#c4a7e7",
+        bg = "NONE"
       },
       DiagnosticVirtualTextError = {
         fg = "#eb6f92",
@@ -229,330 +249,38 @@ require("xeno").setup({
         bg = "NONE"
       },
       DiagnosticUnderlineHint = {
-        sp = "#c4a7e7",
-        undercurl = true
+        undercurl = true,
+        sp = "#c4a7e7"
       },
       DiagnosticUnderlineError = {
-        sp = "#eb6f92",
-        undercurl = true
+        undercurl = true,
+        sp = "#eb6f92"
       },
       DiagnosticUnderlineWarn = {
-        sp = "#f6c177",
-        undercurl = true
+        undercurl = true,
+        sp = "#f6c177"
       },
       DiagnosticUnderlineInfo = {
-        sp = "#9ccfd8",
-        undercurl = true
+        undercurl = true,
+        sp = "#9ccfd8"
       },
-      ErrorMsg = {
-        fg = "#eb6f92"
+      FloatTitle = {
+        fg = "#ebbcba",
+        bg = "#1f1d2e"
       },
-      Title = {
-        bold = true,
-        fg = "#ebbcba"
+      PmenuSbar = {
+        bg = "#1f1d2e"
       },
-      SpellRare = {
-        sp = "#c4a7e7",
-        undercurl = true
-      },
-      DiagnosticVirtualTextHint = {
-        fg = "#c4a7e7",
-        bg = "NONE"
+      Substitute = {
+        fg = "#000000",
+        bg = "#eb6f92"
       },
       NormalFloat = {
         fg = "#e0def4",
         bg = "#1f1d2e"
-      },
-      SpellLocal = {
-        sp = "#9ccfd8",
-        undercurl = true
-      },
-      SpellCap = {
-        sp = "#f6c177",
-        undercurl = true
-      },
-      SpellBad = {
-        sp = "#eb6f92",
-        undercurl = true
-      },
-      DiffText = {
-        fg = "#ebbcba",
-        bg = "#403d52"
-      }
-    },
-    plugins = {
-      ["nvim-telescope/telescope.nvim"] = {
-        fg = "#e0def4",
-        border = "#524f67",
-        bg = "#000000"
-      },
-      ["akinsho/bufferline.nvim"] = {
-        visible_bg = "#000000",
-        selected_bg = "#000000",
-        separator = "#000000"
-      },
-      ["folke/which-key.nvim"] = {
-        border_fg = "#1f1d2e",
-        group_fg = "#908caa",
-        key_fg = "#ebbcba",
-        bg = "#1f1d2e"
-      },
-      ["hrsh7th/nvim-cmp"] = {
-        menu_fg = "#908caa",
-        kind_fg = "#e0def4",
-        match_fg = "#ebbcba",
-        item_fg = "#e0def4"
-      },
-      ["lewis6991/gitsigns.nvim"] = {
-        delete_fg = "#eb6f92",
-        change_fg = "#ebbcba",
-        add_fg = "#9ccfd8"
-      },
-      ["lukas-reineke/indent-blankline.nvim"] = {
-        indent_fg = "#21202e",
-        scope_fg = "#524f67"
       }
     },
     syntax = {
-      ["@comment.todo"] = {
-        bold = true,
-        fg = "#f6c177"
-      },
-      ["@parameter"] = {
-        link = "Parameter"
-      },
-      Parameter = {
-        fg = "#c4a7e7"
-      },
-      ["@lsp.typemod.parameter.declaration"] = {
-        link = "Parameter"
-      },
-      ["@variable.member"] = {
-        link = "Property"
-      },
-      ["@diff.minus"] = {
-        fg = "#eb6f92"
-      },
-      ["@constructor"] = {
-        link = "Constructor"
-      },
-      Operator = {
-        fg = "#9ccfd8"
-      },
-      ["@property.declaration"] = {
-        link = "Property"
-      },
-      ["@tag.attribute"] = {
-        fg = "#c4a7e7"
-      },
-      Punctuation = {
-        fg = "#908caa"
-      },
-      ["@comment"] = {
-        link = "Comment"
-      },
-      ["@constant.builtin"] = {
-        fg = "#31748f"
-      },
-      ["@attribute.builtin"] = {
-        link = "Attribute"
-      },
-      Constant = {
-        fg = "#f6c177"
-      },
-      ["@attribute"] = {
-        link = "Attribute"
-      },
-      ["@tag.delimiter"] = {
-        link = "Punctuation"
-      },
-      ["@lsp.mod.declaration"] = {
-        clear = true
-      },
-      ["@lsp.type.parameter"] = {
-        link = "@variable.parameter"
-      },
-      ["@variable.parameter"] = {
-        link = "Parameter"
-      },
-      ["@lsp.type.keyword"] = {
-        link = "@keyword"
-      },
-      ["@keyword"] = {
-        link = "Keyword"
-      },
-      ["@lsp.type.type"] = {
-        link = "@type"
-      },
-      ["@type"] = {
-        link = "Type"
-      },
-      ["@lsp.type.method"] = {
-        link = "@function.method"
-      },
-      ["@function.method"] = {
-        link = "Function"
-      },
-      ["@lsp.type.function"] = {
-        link = "@function"
-      },
-      ["@function"] = {
-        link = "Function"
-      },
-      ["@lsp.type.property"] = {
-        link = "@property"
-      },
-      ["@lsp.type.variable"] = {
-        link = "@variable"
-      },
-      ["@variable"] = {
-        link = "Variable"
-      },
-      Italic = {
-        italic = true
-      },
-      ["@lsp.typemod.property.declaration"] = {
-        link = "@property"
-      },
-      ["@property"] = {
-        link = "Property"
-      },
-      Underlined = {
-        underline = true,
-        fg = "#9ccfd8"
-      },
-      Debug = {
-        fg = "#eb6f92"
-      },
-      Label = {
-        fg = "#c4a7e7"
-      },
-      Macro = {
-        fg = "#ebbcba"
-      },
-      Define = {
-        fg = "#31748f"
-      },
-      PreProc = {
-        fg = "#31748f"
-      },
-      StorageClass = {
-        fg = "#31748f"
-      },
-      Structure = {
-        fg = "#f6c177"
-      },
-      Delimiter = {
-        fg = "#908caa"
-      },
-      SpecialChar = {
-        fg = "#31748f"
-      },
-      Special = {
-        fg = "#ebbcba"
-      },
-      Identifier = {
-        fg = "#e0def4"
-      },
-      Property = {
-        fg = "#9ccfd8"
-      },
-      ["@module.builtin"] = {
-        fg = "#c4a7e7"
-      },
-      ["@module"] = {
-        fg = "#c4a7e7"
-      },
-      ["@tag.builtin"] = {
-        fg = "#9ccfd8"
-      },
-      ["@field"] = {
-        link = "Property"
-      },
-      Tag = {
-        fg = "#9ccfd8"
-      },
-      ["@punctuation.delimiter"] = {
-        link = "Punctuation"
-      },
-      ["@punctuation.bracket"] = {
-        link = "Punctuation"
-      },
-      ["@punctuation"] = {
-        link = "Punctuation"
-      },
-      ["@operator"] = {
-        link = "Operator"
-      },
-      ["@markup.strong"] = {
-        bold = true,
-        fg = "#e0def4"
-      },
-      ["@markup.raw"] = {
-        fg = "#f6c177"
-      },
-      Constructor = {
-        fg = "#9ccfd8"
-      },
-      ["@markup.heading"] = {
-        bold = true,
-        fg = "#ebbcba"
-      },
-      ["@comment.note"] = {
-        bold = true,
-        fg = "#9ccfd8"
-      },
-      ["@comment.warning"] = {
-        bold = true,
-        fg = "#f6c177"
-      },
-      ["@comment.error"] = {
-        bold = true,
-        fg = "#eb6f92"
-      },
-      ["@variable.builtin"] = {
-        fg = "#c4a7e7"
-      },
-      Variable = {
-        fg = "#e0def4"
-      },
-      Comment = {
-        fg = "#6e6a86",
-        italic = true
-      },
-      ["@constant"] = {
-        link = "Constant"
-      },
-      Attribute = {
-        fg = "#f6c177"
-      },
-      ["@boolean"] = {
-        link = "Boolean"
-      },
-      Boolean = {
-        fg = "#ebbcba"
-      },
-      ["@number"] = {
-        link = "Number"
-      },
-      ["@string.regex"] = {
-        fg = "#9ccfd8"
-      },
-      ["@string.escape"] = {
-        fg = "#31748f"
-      },
-      ["@string"] = {
-        link = "String"
-      },
-      String = {
-        fg = "#f6c177"
-      },
-      ["@type.definition"] = {
-        link = "Type"
-      },
-      Type = {
-        fg = "#9ccfd8"
-      },
       ["@type.builtin"] = {
         fg = "#c4a7e7"
       },
@@ -589,14 +317,120 @@ require("xeno").setup({
       ["@keyword.return"] = {
         link = "Keyword"
       },
-      ["@tag"] = {
-        link = "Tag"
+      Bold = {
+        bold = true
+      },
+      ["@lsp.typemod.property.declaration"] = {
+        link = "@property"
+      },
+      ["@property"] = {
+        link = "Property"
+      },
+      ["@lsp.mod.declaration"] = {
+        clear = true
+      },
+      ["@lsp.type.parameter"] = {
+        link = "@variable.parameter"
+      },
+      ["@variable.parameter"] = {
+        link = "Parameter"
+      },
+      Number = {
+        fg = "#ebbcba"
+      },
+      ["@keyword"] = {
+        link = "Keyword"
+      },
+      ["@lsp.type.type"] = {
+        link = "@type"
+      },
+      ["@type"] = {
+        link = "Type"
+      },
+      ["@lsp.type.method"] = {
+        link = "@function.method"
+      },
+      ["@function.method"] = {
+        link = "Function"
+      },
+      ["@lsp.type.function"] = {
+        link = "@function"
+      },
+      ["@function"] = {
+        link = "Function"
+      },
+      ["@lsp.type.property"] = {
+        link = "@property"
+      },
+      ["@lsp.type.variable"] = {
+        link = "@variable"
+      },
+      ["@variable"] = {
+        link = "Variable"
+      },
+      Italic = {
+        italic = true
+      },
+      ["@lsp.type.keyword"] = {
+        link = "@keyword"
+      },
+      Underlined = {
+        fg = "#9ccfd8",
+        underline = true
+      },
+      Debug = {
+        fg = "#eb6f92"
+      },
+      Label = {
+        fg = "#c4a7e7"
+      },
+      Macro = {
+        fg = "#ebbcba"
+      },
+      Define = {
+        fg = "#31748f"
+      },
+      PreProc = {
+        fg = "#31748f"
+      },
+      StorageClass = {
+        fg = "#31748f"
+      },
+      Structure = {
+        fg = "#f6c177"
+      },
+      Delimiter = {
+        fg = "#908caa"
+      },
+      SpecialChar = {
+        fg = "#31748f"
+      },
+      Special = {
+        fg = "#ebbcba"
+      },
+      Identifier = {
+        fg = "#e0def4"
+      },
+      ["@module.builtin"] = {
+        fg = "#c4a7e7"
+      },
+      ["@module"] = {
+        fg = "#c4a7e7"
+      },
+      ["@property.declaration"] = {
+        link = "Property"
+      },
+      Property = {
+        fg = "#9ccfd8"
+      },
+      ["@field"] = {
+        link = "Property"
       },
       ["@diff.delta"] = {
         fg = "#ebbcba"
       },
-      Number = {
-        fg = "#ebbcba"
+      ["@diff.minus"] = {
+        fg = "#eb6f92"
       },
       ["@diff.plus"] = {
         fg = "#9ccfd8"
@@ -608,13 +442,186 @@ require("xeno").setup({
         fg = "#e0def4",
         italic = true
       },
+      ["@markup.strong"] = {
+        fg = "#e0def4",
+        bold = true
+      },
+      ["@markup.raw"] = {
+        fg = "#f6c177"
+      },
       ["@markup.link"] = {
-        underline = true,
+        fg = "#9ccfd8",
+        underline = true
+      },
+      ["@markup.heading"] = {
+        fg = "#ebbcba",
+        bold = true
+      },
+      ["@comment.note"] = {
+        fg = "#9ccfd8",
+        bold = true
+      },
+      ["@comment.warning"] = {
+        fg = "#f6c177",
+        bold = true
+      },
+      ["@comment.error"] = {
+        fg = "#eb6f92",
+        bold = true
+      },
+      ["@comment.todo"] = {
+        fg = "#f6c177",
+        bold = true
+      },
+      ["@comment"] = {
+        link = "Comment"
+      },
+      Comment = {
+        fg = "#6e6a86",
+        italic = true
+      },
+      ["@attribute.builtin"] = {
+        link = "Attribute"
+      },
+      Attribute = {
+        fg = "#f6c177"
+      },
+      ["@attribute"] = {
+        link = "Attribute"
+      },
+      ["@tag.delimiter"] = {
+        link = "Punctuation"
+      },
+      Punctuation = {
+        fg = "#908caa"
+      },
+      ["@tag.attribute"] = {
+        fg = "#c4a7e7"
+      },
+      ["@tag.builtin"] = {
         fg = "#9ccfd8"
       },
-      Bold = {
-        bold = true
+      ["@tag"] = {
+        link = "Tag"
+      },
+      Tag = {
+        fg = "#9ccfd8"
+      },
+      ["@punctuation.delimiter"] = {
+        link = "Punctuation"
+      },
+      ["@punctuation.bracket"] = {
+        link = "Punctuation"
+      },
+      ["@punctuation"] = {
+        link = "Punctuation"
+      },
+      ["@operator"] = {
+        link = "Operator"
+      },
+      Operator = {
+        fg = "#9ccfd8"
+      },
+      ["@constructor"] = {
+        link = "Constructor"
+      },
+      Constructor = {
+        fg = "#9ccfd8"
+      },
+      ["@variable.member"] = {
+        fg = "#e0def4"
+      },
+      ["@lsp.typemod.parameter.declaration"] = {
+        link = "Parameter"
+      },
+      Parameter = {
+        fg = "#c4a7e7"
+      },
+      ["@parameter"] = {
+        link = "Parameter"
+      },
+      ["@variable.builtin"] = {
+        fg = "#c4a7e7"
+      },
+      Variable = {
+        fg = "#e0def4"
+      },
+      ["@constant.builtin"] = {
+        fg = "#31748f"
+      },
+      ["@constant"] = {
+        link = "Constant"
+      },
+      Constant = {
+        fg = "#f6c177"
+      },
+      ["@boolean"] = {
+        link = "Boolean"
+      },
+      Boolean = {
+        fg = "#ebbcba"
+      },
+      ["@number"] = {
+        link = "Number"
+      },
+      ["@string.regex"] = {
+        fg = "#9ccfd8"
+      },
+      ["@string.escape"] = {
+        fg = "#31748f"
+      },
+      ["@string"] = {
+        link = "String"
+      },
+      String = {
+        fg = "#f6c177"
+      },
+      ["@type.definition"] = {
+        link = "Type"
+      },
+      Type = {
+        fg = "#9ccfd8"
       }
+    },
+    plugins = {
+      ["akinsho/bufferline.nvim"] = {
+        selected_bg = "#000000",
+        separator = "#000000",
+        visible_bg = "#000000"
+      },
+      ["folke/which-key.nvim"] = {
+        group_fg = "#908caa",
+        key_fg = "#ebbcba",
+        bg = "#1f1d2e",
+        border_fg = "#1f1d2e"
+      },
+      ["nvim-telescope/telescope.nvim"] = {
+        border = "#524f67",
+        bg = "#000000",
+        fg = "#e0def4"
+      },
+      ["hrsh7th/nvim-cmp"] = {
+        kind_fg = "#e0def4",
+        match_fg = "#ebbcba",
+        item_fg = "#e0def4",
+        menu_fg = "#908caa"
+      },
+      ["ibhagwan/fzf-lua"] = {},
+      ["lukas-reineke/indent-blankline.nvim"] = {
+        scope_fg = "#524f67",
+        indent_fg = "#21202e"
+      },
+      ["lewis6991/gitsigns.nvim"] = {
+        change_fg = "#ebbcba",
+        add_fg = "#9ccfd8",
+        delete_fg = "#eb6f92"
+      }
+    }
+  },
+  integrations = {
+    ghostty = {
+      enabled = false,
+      update_config = true
     }
   },
 })
