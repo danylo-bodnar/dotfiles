@@ -17,5 +17,6 @@ mkdir -p "$HOME/.config/gh"
 ln -sf "$DOTFILES/config/ghostty/config" "$HOME/.config/ghostty/config"
 ln -sf "$DOTFILES/config/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
 ln -sf "$DOTFILES/config/gh/config.yml"  "$HOME/.config/gh/config.yml"
+ln -sf "$DOTFILES/config/nvim"           "$HOME/.config/nvim"
 
 echo "Dotfiles linked. Run 'brew bundle --global' to install packages."

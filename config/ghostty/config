@@ -37,3 +37,9 @@ shell-integration = detect
 shell-integration-features = no-cursor
 # Start zsh
 command = zsh
+
+# xeno.nvim theme colors
+background = 090909
+foreground = f4f3ff
+cursor-color = 7f5755
+# End xeno.nvim theme colors
