@@ -21,14 +21,6 @@ return {
 		opts = { signs = true },
 	},
 
-	-- Pretty diagnostics & quickfix
-	{
-		"folke/trouble.nvim",
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		cmd = "Trouble",
-		opts = {},
-	},
-
 	-- TS Autotag (HTML/JSX/TSX/XML auto-close and rename tags)
 	{
 		"windwp/nvim-ts-autotag",

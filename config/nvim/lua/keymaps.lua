@@ -8,7 +8,7 @@ local map = function(mode, lhs, rhs, opts)
 end
 
 -- Clear search highlight
-map("n", "<esc><esc>", vim.cmd.nohlsearch, "Clear search highlight")
+map("n", "<esc><esc>", vim.cmd.nohlsearch, "Clear search highlights")
 
 -- File Explorers
 map("n", "-", "<CMD>Oil<CR>", "Open parent directory (Oil)")
@@ -53,40 +53,44 @@ end, "Toggle terminal")
 map("t", "<Esc><Esc>", [[<C-\><C-n>]], "Exit terminal insert mode")
 
 -- Diagnostics & Trouble
-map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, "Previous diagnostic")
-map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next diagnostic")
 map("n", "<leader>cd", vim.diagnostic.open_float, "Line diagnostics float")
 map("n", "<leader>q", function()
-	vim.diagnostic.setqflist({})
-	vim.cmd("copen")
-end, "Open diagnostic quickfix list")
+	local qf_open = vim.tbl_filter(function(win)
+		return vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "qf"
+	end, vim.api.nvim_list_wins())[1] ~= nil
 
-map("n", "<leader>xx", "<CMD>Trouble diagnostics toggle<CR>", "Trouble diagnostics")
-map("n", "<leader>xd", "<CMD>Trouble diagnostics toggle filter.buf=0<CR>", "Trouble buffer diagnostics")
-map("n", "<leader>xt", "<CMD>TodoTrouble<CR>", "Trouble TODOs")
+	if qf_open then
+		vim.cmd("cclose")
+	else
+		vim.diagnostic.setqflist({})
+		vim.cmd("copen")
+	end
+end, "Toggle diagnostic quickfix list")
 
 -- Quickfix Navigation
 map("n", "]q", "<CMD>cnext<CR>", "Next quickfix item")
 map("n", "[q", "<CMD>cprev<CR>", "Prev quickfix item")
 
--- Trouble Navigation (only when a Trouble window is open)
-map("n", "]t", function()
-	require("trouble").next({ skip_groups = true, jump = true })
-end, "Next Trouble item")
-map("n", "[t", function()
-	require("trouble").prev({ skip_groups = true, jump = true })
-end, "Prev Trouble item")
-
 -- Harpoon (Harpoon2)
-map("n", "<leader>ha", function() require("harpoon"):list():add() end, "Harpoon add file")
+map("n", "<leader>ha", function()
+	require("harpoon"):list():add()
+end, "Harpoon add file")
 map("n", "<leader>hh", function()
 	local harpoon = require("harpoon")
 	harpoon.ui:toggle_quick_menu(harpoon:list())
 end, "Harpoon quick menu")
-map("n", "<leader>1", function() require("harpoon"):list():select(1) end, "Harpoon slot 1")
-map("n", "<leader>2", function() require("harpoon"):list():select(2) end, "Harpoon slot 2")
-map("n", "<leader>3", function() require("harpoon"):list():select(3) end, "Harpoon slot 3")
-map("n", "<leader>4", function() require("harpoon"):list():select(4) end, "Harpoon slot 4")
+map("n", "<leader>1", function()
+	require("harpoon"):list():select(1)
+end, "Harpoon slot 1")
+map("n", "<leader>2", function()
+	require("harpoon"):list():select(2)
+end, "Harpoon slot 2")
+map("n", "<leader>3", function()
+	require("harpoon"):list():select(3)
+end, "Harpoon slot 3")
+map("n", "<leader>4", function()
+	require("harpoon"):list():select(4)
+end, "Harpoon slot 4")
 
 -- Telescope
 local telescope_themes = require("telescope.themes")
@@ -123,9 +127,12 @@ local function helix_picker(opts)
 	}, opts))
 end
 
-map("n", "<leader>ff", function() telescope_builtin.find_files(helix_picker({ prompt_title = "Find Files" })) end, "Find files (preview)")
-map("n", "<leader><space>", function() telescope_builtin.find_files(helix_picker({ prompt_title = "Find Files" })) end, "Find files (preview)")
-map("n", "<leader>fg", function() telescope_builtin.live_grep(dropdown({ prompt_title = "Live Grep", previewer = true })) end, "Live grep")
+map("n", "<leader>ff", function()
+	telescope_builtin.find_files(helix_picker({ prompt_title = "Find Files" }))
+end, "Find files (preview)")
+map("n", "<leader>fg", function()
+	telescope_builtin.live_grep(dropdown({ prompt_title = "Live Grep", previewer = true }))
+end, "Live grep")
 map("n", "<leader>fw", function()
 	telescope_builtin.grep_string(dropdown({
 		prompt_title = "Search Word",
@@ -135,14 +142,24 @@ map("n", "<leader>fw", function()
 		previewer = true,
 	}))
 end, "Search word under cursor")
-map("n", "<leader>fb", function() telescope_builtin.buffers(dropdown({ prompt_title = "Buffers" })) end, "Buffers list")
-map("n", "<leader>fh", function() telescope_builtin.help_tags(dropdown({ prompt_title = "Help Tags" })) end, "Help tags")
-map("n", "<leader>fr", function() telescope_builtin.oldfiles(dropdown({ prompt_title = "Recent Files" })) end, "Recent files")
+map("n", "<leader>fb", function()
+	telescope_builtin.buffers(dropdown({ prompt_title = "Buffers" }))
+end, "Buffers list")
+map("n", "<leader>fh", function()
+	telescope_builtin.help_tags(dropdown({ prompt_title = "Help Tags" }))
+end, "Help tags")
+map("n", "<leader>fr", function()
+	telescope_builtin.oldfiles(dropdown({ prompt_title = "Recent Files" }))
+end, "Recent files")
 map("n", "<leader>ft", "<CMD>TodoTelescope<CR>", "Find TODOs")
-map("n", "<leader>/", function() telescope_builtin.current_buffer_fuzzy_find(dropdown({ prompt_title = "Fuzzy Search Buffer" })) end, "Search buffer")
+map("n", "<leader>/", function()
+	telescope_builtin.current_buffer_fuzzy_find(dropdown({ prompt_title = "Fuzzy Search Buffer" }))
+end, "Search buffer")
 
 -- Dotnet build & Utilities
-map("n", "<leader>b", function() require("configs.dotnet").dotnet_build() end, "Dotnet build")
+map("n", "<leader>b", function()
+	require("configs.dotnet").dotnet_build()
+end, "Dotnet build")
 map("n", "<leader>ym", function()
 	vim.fn.setreg("+", vim.fn.execute("messages"))
 	print("Messages copied to clipboard")
