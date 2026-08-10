@@ -136,9 +136,7 @@ end, "Live grep")
 map("n", "<leader>fw", function()
 	telescope_builtin.grep_string(dropdown({
 		prompt_title = "Search Word",
-		word_match = "-w",
 		default_text = vim.fn.expand("<cword>"),
-		search = vim.fn.expand("<cword>"),
 		previewer = true,
 	}))
 end, "Search word under cursor")

@@ -1,18 +1,4 @@
 return {
-	-- Indent blankline
-	{
-		"lukas-reineke/indent-blankline.nvim",
-		main = "ibl",
-		opts = {
-			indent = {
-				char = "│",
-			},
-			scope = {
-				enabled = true,
-			},
-		},
-	},
-
 	-- TODO comments highlighting and searching
 	{
 		"folke/todo-comments.nvim",
