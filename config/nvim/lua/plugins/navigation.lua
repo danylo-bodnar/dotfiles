@@ -7,9 +7,18 @@ return {
 			default_file_explorer = true,
 			delete_to_trash = true,
 			skip_confirm_for_simple_edits = true,
-			skip_confirm_for_trash = true,
 			view_options = {
 				show_hidden = true,
+			},
+			keymaps = {
+				["<CR>"] = "actions.select",
+				-- override save to skip confirmation entirely
+				["<leader>w"] = {
+					callback = function()
+						require("oil").save({ confirm = false })
+					end,
+					desc = "Save oil changes without confirmation",
+				},
 			},
 		},
 		dependencies = { { "echasnovski/mini.icons", opts = {} } },
