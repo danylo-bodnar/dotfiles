@@ -24,6 +24,9 @@ require("options")
 
 -- Setup lazy.nvim
 require("lazy").setup("plugins", {
+	rocks = {
+		enabled = false,
+	},
 	ui = {
 		border = "rounded",
 	},

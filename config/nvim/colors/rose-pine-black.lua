@@ -17,57 +17,304 @@ require("xeno").setup({
   purple = "#c4a7e7",
   cyan = "#9ccfd8",
   _custom_colors = {
-    iris = "#c4a7e7",
-    highlight_low = "#21202e",
-    text = "#e0def4",
-    foam = "#9ccfd8",
+    pine = "#31748f",
+    base = "#000000",
     muted = "#6e6a86",
-    overlay = "#26233a",
-    gold = "#f6c177",
-    surface = "#1f1d2e",
     subtle = "#908caa",
     love = "#eb6f92",
-    pine = "#31748f",
-    rose = "#ebbcba",
-    highlight_high = "#524f67",
+    foam = "#9ccfd8",
+    gold = "#f6c177",
+    highlight_low = "#21202e",
     highlight_med = "#403d52",
-    base = "#000000"
+    surface = "#1f1d2e",
+    iris = "#c4a7e7",
+    rose = "#ebbcba",
+    overlay = "#26233a",
+    text = "#e0def4",
+    highlight_high = "#524f67"
   },
   decorations = {
     borders = true
   },
   highlights = {
-    syntax = {
-      Number = {
+    editor = {
+      PmenuThumb = {
+        bg = "#524f67"
+      },
+      PmenuSbar = {
+        bg = "#1f1d2e"
+      },
+      PmenuSel = {
+        bg = "#403d52",
+        fg = "#e0def4"
+      },
+      Pmenu = {
+        bg = "#1f1d2e",
+        fg = "#908caa"
+      },
+      WinSeparator = {
+        fg = "#6e6a86"
+      },
+      MatchParen = {
+        bold = true,
+        fg = "#31748f"
+      },
+      VisualNOS = {
+        bg = "#403d52"
+      },
+      Visual = {
+        bg = "#403d52"
+      },
+      ColorColumn = {
+        bg = "#21202e"
+      },
+      CursorColumn = {
+        bg = "#21202e"
+      },
+      CursorLine = {
+        bg = "#000000"
+      },
+      CursorLineNr = {
+        bold = true,
+        fg = "#e0def4",
+        bg = "#000000"
+      },
+      LineNr = {
+        bg = "#000000",
+        fg = "#6e6a86"
+      },
+      EndOfBuffer = {
+        bg = "#000000",
+        fg = "#000000"
+      },
+      FloatTitle = {
+        bg = "#1f1d2e",
         fg = "#ebbcba"
       },
-      ["@lsp.typemod.property.declaration"] = {
-        link = "@property"
+      FloatBorder = {
+        bg = "#1f1d2e",
+        fg = "#524f67"
       },
-      ["@property"] = {
-        link = "Property"
+      NormalNC = {
+        bg = "#000000",
+        fg = "#e0def4"
       },
-      ["@lsp.mod.declaration"] = {
-        clear = true
+      Normal = {
+        bg = "#000000",
+        fg = "#e0def4"
       },
-      ["@lsp.type.parameter"] = {
-        link = "@variable.parameter"
+      DiagnosticVirtualTextHint = {
+        bg = "NONE",
+        fg = "#c4a7e7"
       },
-      ["@variable.parameter"] = {
-        link = "Parameter"
+      DiagnosticVirtualTextError = {
+        bg = "NONE",
+        fg = "#eb6f92"
       },
-      ["@lsp.type.keyword"] = {
-        link = "@keyword"
+      DiagnosticVirtualTextWarn = {
+        bg = "NONE",
+        fg = "#f6c177"
       },
-      ["@keyword"] = {
-        link = "Keyword"
+      DiagnosticVirtualTextInfo = {
+        bg = "NONE",
+        fg = "#9ccfd8"
       },
-      ["@lsp.type.type"] = {
-        link = "@type"
+      Title = {
+        bold = true,
+        fg = "#ebbcba"
       },
-      ["@type"] = {
-        link = "Type"
+      DiagnosticUnderlineHint = {
+        sp = "#c4a7e7",
+        undercurl = true
       },
+      DiagnosticUnderlineError = {
+        sp = "#eb6f92",
+        undercurl = true
+      },
+      DiagnosticUnderlineWarn = {
+        sp = "#f6c177",
+        undercurl = true
+      },
+      DiagnosticUnderlineInfo = {
+        sp = "#9ccfd8",
+        undercurl = true
+      },
+      WarningMsg = {
+        fg = "#f6c177"
+      },
+      ErrorMsg = {
+        fg = "#eb6f92"
+      },
+      NormalFloat = {
+        bg = "#1f1d2e",
+        fg = "#e0def4"
+      },
+      SpellRare = {
+        sp = "#c4a7e7",
+        undercurl = true
+      },
+      SpellLocal = {
+        sp = "#9ccfd8",
+        undercurl = true
+      },
+      SpellCap = {
+        sp = "#f6c177",
+        undercurl = true
+      },
+      SpellBad = {
+        sp = "#eb6f92",
+        undercurl = true
+      },
+      DiffText = {
+        bg = "#403d52",
+        fg = "#ebbcba"
+      },
+      DiffDelete = {
+        bg = "#21202e",
+        fg = "#eb6f92"
+      },
+      DiffChange = {
+        bg = "#21202e",
+        fg = "#ebbcba"
+      },
+      DiffAdd = {
+        bg = "#21202e",
+        fg = "#9ccfd8"
+      },
+      DiagnosticOk = {
+        fg = "#31748f"
+      },
+      DiagnosticHint = {
+        fg = "#c4a7e7"
+      },
+      DiagnosticInfo = {
+        fg = "#9ccfd8"
+      },
+      DiagnosticWarn = {
+        fg = "#f6c177"
+      },
+      DiagnosticError = {
+        fg = "#eb6f92"
+      },
+      Question = {
+        fg = "#9ccfd8"
+      },
+      MoreMsg = {
+        fg = "#9ccfd8"
+      },
+      ModeMsg = {
+        fg = "#908caa"
+      },
+      Directory = {
+        fg = "#9ccfd8"
+      },
+      Whitespace = {
+        fg = "#524f67"
+      },
+      SpecialKey = {
+        fg = "#524f67"
+      },
+      NonText = {
+        fg = "#524f67"
+      },
+      Substitute = {
+        bg = "#eb6f92",
+        fg = "#000000"
+      },
+      CurSearch = {
+        bg = "#ebbcba",
+        fg = "#000000"
+      },
+      IncSearch = {
+        bg = "#ebbcba",
+        fg = "#000000"
+      },
+      Search = {
+        bg = "#f6c177",
+        fg = "#000000"
+      },
+      SignColumn = {
+        bg = "#000000"
+      },
+      FoldColumn = {
+        bg = "#000000",
+        fg = "#6e6a86"
+      },
+      Folded = {
+        bg = "#1f1d2e",
+        fg = "#908caa"
+      },
+      TabLineSel = {
+        bg = "#403d52",
+        fg = "#e0def4"
+      },
+      TabLineFill = {
+        bg = "#000000"
+      },
+      TabLine = {
+        bg = "#1f1d2e",
+        fg = "#6e6a86"
+      },
+      WinBarNC = {
+        bg = "#000000",
+        fg = "#6e6a86"
+      },
+      WinBar = {
+        bg = "#000000",
+        fg = "#908caa"
+      },
+      StatusLineNC = {
+        bg = "#1f1d2e",
+        fg = "#6e6a86"
+      },
+      StatusLine = {
+        bg = "#1f1d2e",
+        fg = "#908caa"
+      },
+      PmenuKindSel = {
+        bg = "#403d52",
+        fg = "#9ccfd8"
+      },
+      PmenuKind = {
+        bg = "#1f1d2e",
+        fg = "#9ccfd8"
+      }
+    },
+    plugins = {
+      ["lukas-reineke/indent-blankline.nvim"] = {
+        indent_fg = "#21202e",
+        scope_fg = "#524f67"
+      },
+      ["hrsh7th/nvim-cmp"] = {
+        menu_fg = "#908caa",
+        kind_fg = "#e0def4",
+        match_fg = "#ebbcba",
+        item_fg = "#e0def4"
+      },
+      ["folke/which-key.nvim"] = {
+        border_fg = "#1f1d2e",
+        group_fg = "#908caa",
+        key_fg = "#ebbcba",
+        bg = "#1f1d2e"
+      },
+      ["akinsho/bufferline.nvim"] = {
+        visible_bg = "#000000",
+        separator = "#000000",
+        selected_bg = "#000000"
+      },
+      ["lewis6991/gitsigns.nvim"] = {
+        delete_fg = "#eb6f92",
+        change_fg = "#ebbcba",
+        add_fg = "#9ccfd8"
+      },
+      ["nvim-telescope/telescope.nvim"] = {
+        border = "#524f67",
+        fg = "#e0def4",
+        bg = "#000000"
+      },
+      ["ibhagwan/fzf-lua"] = {}
+    },
+    syntax = {
       ["@lsp.type.method"] = {
         link = "@function.method"
       },
@@ -92,9 +339,15 @@ require("xeno").setup({
       Italic = {
         italic = true
       },
+      ["@lsp.typemod.property.declaration"] = {
+        link = "@property"
+      },
+      ["@property"] = {
+        link = "Property"
+      },
       Underlined = {
-        fg = "#9ccfd8",
-        underline = true
+        underline = true,
+        fg = "#9ccfd8"
       },
       Debug = {
         fg = "#eb6f92"
@@ -156,47 +409,46 @@ require("xeno").setup({
       ["@markup.list"] = {
         fg = "#31748f"
       },
-      ["@markup.italic"] = {
-        fg = "#e0def4",
-        italic = true
+      Number = {
+        fg = "#ebbcba"
       },
       ["@markup.strong"] = {
-        fg = "#e0def4",
-        bold = true
+        bold = true,
+        fg = "#e0def4"
       },
       ["@markup.raw"] = {
         fg = "#f6c177"
       },
       ["@markup.link"] = {
-        fg = "#9ccfd8",
-        underline = true
+        underline = true,
+        fg = "#9ccfd8"
       },
       ["@markup.heading"] = {
-        fg = "#ebbcba",
-        bold = true
+        bold = true,
+        fg = "#ebbcba"
       },
       ["@comment.note"] = {
-        fg = "#9ccfd8",
-        bold = true
+        bold = true,
+        fg = "#9ccfd8"
       },
       ["@comment.warning"] = {
-        fg = "#f6c177",
-        bold = true
+        bold = true,
+        fg = "#f6c177"
       },
       ["@comment.error"] = {
-        fg = "#eb6f92",
-        bold = true
+        bold = true,
+        fg = "#eb6f92"
       },
       ["@comment.todo"] = {
-        fg = "#f6c177",
-        bold = true
+        bold = true,
+        fg = "#f6c177"
       },
       ["@comment"] = {
         link = "Comment"
       },
       Comment = {
-        fg = "#6e6a86",
-        italic = true
+        italic = true,
+        fg = "#6e6a86"
       },
       ["@attribute.builtin"] = {
         link = "Attribute"
@@ -297,8 +549,8 @@ require("xeno").setup({
       ["@type.definition"] = {
         link = "Type"
       },
-      Type = {
-        fg = "#9ccfd8"
+      Bold = {
+        bold = true
       },
       ["@type.builtin"] = {
         fg = "#c4a7e7"
@@ -336,285 +588,33 @@ require("xeno").setup({
       ["@keyword.return"] = {
         link = "Keyword"
       },
-      Bold = {
-        bold = true
-      }
-    },
-    plugins = {
-      ["folke/which-key.nvim"] = {
-        bg = "#1f1d2e",
-        border_fg = "#1f1d2e",
-        group_fg = "#908caa",
-        key_fg = "#ebbcba"
-      },
-      ["nvim-telescope/telescope.nvim"] = {
-        fg = "#e0def4",
-        border = "#524f67",
-        bg = "#000000"
-      },
-      ["hrsh7th/nvim-cmp"] = {
-        item_fg = "#e0def4",
-        menu_fg = "#908caa",
-        kind_fg = "#e0def4",
-        match_fg = "#ebbcba"
-      },
-      ["lukas-reineke/indent-blankline.nvim"] = {
-        scope_fg = "#524f67",
-        indent_fg = "#21202e"
-      },
-      ["lewis6991/gitsigns.nvim"] = {
-        delete_fg = "#eb6f92",
-        change_fg = "#ebbcba",
-        add_fg = "#9ccfd8"
-      },
-      ["ibhagwan/fzf-lua"] = {},
-      ["akinsho/bufferline.nvim"] = {
-        separator = "#000000",
-        visible_bg = "#000000",
-        selected_bg = "#000000"
-      }
-    },
-    editor = {
-      NormalFloat = {
-        fg = "#e0def4",
-        bg = "#1f1d2e"
-      },
-      Title = {
-        fg = "#ebbcba",
-        bold = true
-      },
-      DiagnosticUnderlineWarn = {
-        undercurl = true,
-        sp = "#f6c177"
-      },
-      TabLine = {
-        fg = "#6e6a86",
-        bg = "#1f1d2e"
-      },
-      WarningMsg = {
-        fg = "#f6c177"
-      },
-      DiffText = {
-        fg = "#ebbcba",
-        bg = "#403d52"
-      },
-      DiffDelete = {
-        fg = "#eb6f92",
-        bg = "#21202e"
-      },
-      ModeMsg = {
-        fg = "#908caa"
-      },
-      PmenuKindSel = {
-        fg = "#9ccfd8",
-        bg = "#403d52"
-      },
-      WinBarNC = {
-        fg = "#6e6a86",
-        bg = "#000000"
-      },
-      WinBar = {
-        fg = "#908caa",
-        bg = "#000000"
-      },
-      DiagnosticVirtualTextHint = {
-        fg = "#c4a7e7",
-        bg = "NONE"
-      },
-      PmenuSbar = {
-        bg = "#1f1d2e"
-      },
-      Pmenu = {
-        fg = "#908caa",
-        bg = "#1f1d2e"
-      },
-      DiagnosticVirtualTextError = {
-        fg = "#eb6f92",
-        bg = "NONE"
-      },
-      Search = {
-        fg = "#000000",
-        bg = "#f6c177"
-      },
-      PmenuSel = {
-        fg = "#e0def4",
-        bg = "#403d52"
-      },
-      DiagnosticVirtualTextWarn = {
-        fg = "#f6c177",
-        bg = "NONE"
-      },
-      Visual = {
-        bg = "#403d52"
-      },
-      ColorColumn = {
-        bg = "#21202e"
-      },
-      DiagnosticVirtualTextInfo = {
-        fg = "#9ccfd8",
-        bg = "NONE"
-      },
-      SpellLocal = {
-        undercurl = true,
-        sp = "#9ccfd8"
-      },
-      SpellCap = {
-        undercurl = true,
-        sp = "#f6c177"
-      },
-      SpellBad = {
-        undercurl = true,
-        sp = "#eb6f92"
-      },
-      ErrorMsg = {
-        fg = "#eb6f92"
-      },
-      DiagnosticUnderlineHint = {
-        undercurl = true,
-        sp = "#c4a7e7"
-      },
-      DiffChange = {
-        fg = "#ebbcba",
-        bg = "#21202e"
-      },
-      DiffAdd = {
-        fg = "#9ccfd8",
-        bg = "#21202e"
-      },
-      DiagnosticUnderlineInfo = {
-        undercurl = true,
-        sp = "#9ccfd8"
-      },
-      DiagnosticOk = {
-        fg = "#31748f"
-      },
-      DiagnosticHint = {
-        fg = "#c4a7e7"
-      },
-      DiagnosticInfo = {
+      Type = {
         fg = "#9ccfd8"
       },
-      DiagnosticWarn = {
-        fg = "#f6c177"
+      ["@markup.italic"] = {
+        italic = true,
+        fg = "#e0def4"
       },
-      DiagnosticError = {
-        fg = "#eb6f92"
+      ["@lsp.mod.declaration"] = {
+        clear = true
       },
-      Question = {
-        fg = "#9ccfd8"
+      ["@lsp.type.parameter"] = {
+        link = "@variable.parameter"
       },
-      MoreMsg = {
-        fg = "#9ccfd8"
+      ["@variable.parameter"] = {
+        link = "Parameter"
       },
-      StatusLine = {
-        fg = "#908caa",
-        bg = "#1f1d2e"
+      ["@lsp.type.keyword"] = {
+        link = "@keyword"
       },
-      Directory = {
-        fg = "#9ccfd8"
+      ["@keyword"] = {
+        link = "Keyword"
       },
-      PmenuKind = {
-        fg = "#9ccfd8",
-        bg = "#1f1d2e"
+      ["@lsp.type.type"] = {
+        link = "@type"
       },
-      SpecialKey = {
-        fg = "#524f67"
-      },
-      NonText = {
-        fg = "#524f67"
-      },
-      Substitute = {
-        fg = "#000000",
-        bg = "#eb6f92"
-      },
-      CurSearch = {
-        fg = "#000000",
-        bg = "#ebbcba"
-      },
-      IncSearch = {
-        fg = "#000000",
-        bg = "#ebbcba"
-      },
-      WinSeparator = {
-        fg = "#6e6a86"
-      },
-      MatchParen = {
-        fg = "#31748f",
-        bold = true
-      },
-      VisualNOS = {
-        bg = "#403d52"
-      },
-      Folded = {
-        fg = "#908caa",
-        bg = "#1f1d2e"
-      },
-      TabLineSel = {
-        fg = "#e0def4",
-        bg = "#403d52"
-      },
-      TabLineFill = {
-        bg = "#000000"
-      },
-      CursorColumn = {
-        bg = "#21202e"
-      },
-      FoldColumn = {
-        fg = "#6e6a86",
-        bg = "#000000"
-      },
-      CursorLine = {
-        bg = "#000000"
-      },
-      CursorLineNr = {
-        fg = "#e0def4",
-        bg = "#000000",
-        bold = true
-      },
-      LineNr = {
-        fg = "#6e6a86",
-        bg = "#000000"
-      },
-      SpellRare = {
-        undercurl = true,
-        sp = "#c4a7e7"
-      },
-      EndOfBuffer = {
-        fg = "#000000",
-        bg = "#000000"
-      },
-      FloatTitle = {
-        fg = "#ebbcba",
-        bg = "#1f1d2e"
-      },
-      FloatBorder = {
-        fg = "#524f67",
-        bg = "#1f1d2e"
-      },
-      PmenuThumb = {
-        bg = "#524f67"
-      },
-      Whitespace = {
-        fg = "#524f67"
-      },
-      NormalNC = {
-        fg = "#e0def4",
-        bg = "#000000"
-      },
-      Normal = {
-        fg = "#e0def4",
-        bg = "#000000"
-      },
-      StatusLineNC = {
-        fg = "#6e6a86",
-        bg = "#1f1d2e"
-      },
-      DiagnosticUnderlineError = {
-        undercurl = true,
-        sp = "#eb6f92"
-      },
-      SignColumn = {
-        bg = "#000000"
+      ["@type"] = {
+        link = "Type"
       }
     }
   },

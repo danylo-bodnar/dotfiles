@@ -1,30 +1,3 @@
--- return {
--- 	{
--- 		"rose-pine/neovim",
--- 		name = "rose-pine",
--- 		lazy = false,
--- 		priority = 1000,
--- 		config = function()
--- 			require("rose-pine").setup({
--- 				variant = "auto",
--- 				dark_variant = "main",
--- 				dim_inactive_windows = false,
--- 				extend_background_behind_borders = true,
--- 				styles = {
--- 					bold = false,
--- 					italic = false,
--- 					transparency = false,
--- 				},
--- 			})
--- 			vim.cmd.colorscheme("rose-pine")
--- 			vim.api.nvim_set_hl(0, "Normal", { bg = "#000000" })
--- 			vim.api.nvim_set_hl(0, "CursorLine", { bg = "#000000" })
--- 			vim.api.nvim_set_hl(0, "CursorLineNr", { bg = "#000000" })
--- 		end,
--- 	},
--- }
-
--- --
 return {
 	{
 		"kyzabuilds/xeno.nvim",

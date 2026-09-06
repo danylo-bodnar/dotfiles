@@ -11,6 +11,7 @@ return {
 				"shfmt",
 				"csharpier",
 				"taplo",
+				"typstyle",
 			},
 			auto_update = false,
 			run_on_start = true,

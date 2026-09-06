@@ -37,3 +37,5 @@ shell-integration = detect
 shell-integration-features = no-cursor
 # Start zsh
 command = zsh
+# Mouse
+mouse-hide-while-typing = true

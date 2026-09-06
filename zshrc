@@ -55,6 +55,8 @@ function zvm_after_init() {
 
     bindkey -M viins '^Y' fzf-cd-widget
     bindkey -M vicmd '^Y' fzf-cd-widget
+
+    bindkey -M viins '^R' fzf-history-widget
 }
 
 zvm_after_init
@@ -224,15 +226,9 @@ fbr() {
     branch=$(git branch --all | grep -v HEAD | fzf | sed 's/.* //;s#remotes/[^/]*/##')
     [ -n "$branch" ] && git checkout "$branch"
 }
-frgl() {
+fs() {
     local file line
-    read -r file line <<<"$(FZF_DEFAULT_COMMAND="rg --line-number --no-heading --color=always ''" \
-        fzf --ansi --disabled \
-            --bind "change:reload:rg --line-number --no-heading --color=always {q} || true" \
-            --delimiter ':' \
-            --preview 'bat --color=always --highlight-line {2} {1}' \
-            --preview-window '+{2}-5' |
-        awk -F: '{print $1, $2}')"
+    read -r file line <<<"$(fzf --ansi --disabled --bind 'change:reload:rg --line-number --no-heading --color=always {q} || true' --delimiter ':' | awk -F: '{print $1, $2}')"
     [ -n "$file" ] && nvim "+$line" "$file"
 }
 
@@ -248,3 +244,4 @@ fenv() {
     env | fzf
 }
 
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"

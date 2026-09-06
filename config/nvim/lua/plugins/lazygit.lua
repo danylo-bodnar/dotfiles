@@ -13,5 +13,6 @@ return {
 	},
 	keys = {
 		{ "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
+		{ "<leader>lh", "<cmd>LazyGitFilterCurrentFile<cr>", desc = "LazyGit: Current file history" },
 	},
 }

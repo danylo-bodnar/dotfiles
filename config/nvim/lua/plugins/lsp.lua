@@ -42,6 +42,7 @@ return {
 				"eslint",
 				"lemminx",
 				"terraformls",
+				"tinymist",
 			},
 			automatic_installation = true,
 		},
@@ -85,6 +86,13 @@ return {
 				eslint = {},
 				lemminx = {},
 				terraformls = {},
+				tinymist = {
+					settings = {
+						exportPdf = "onType",
+						formatterMode = "typstyle",
+					},
+					single_file_support = true,
+				},
 			}
 
 			vim.api.nvim_create_autocmd("LspAttach", {
