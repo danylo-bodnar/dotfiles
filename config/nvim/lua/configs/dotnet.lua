@@ -1,12 +1,17 @@
 local M = {}
 
-local function find_root(markers)
-	local found = vim.fs.find(markers, {
-		upward = true,
-		path = vim.api.nvim_buf_get_name(0),
-	})
-	if found and found[1] then
-		return vim.fs.dirname(found[1])
+-- `patterns` are Lua patterns tried in priority order, each searched upward
+-- from the current file. Falls back to the cwd.
+local function find_root(patterns)
+	local name = vim.api.nvim_buf_get_name(0)
+	local start = name ~= "" and vim.fs.dirname(name) or vim.uv.cwd()
+	for _, pattern in ipairs(patterns) do
+		local found = vim.fs.find(function(entry)
+			return entry:match(pattern) ~= nil
+		end, { upward = true, path = start })
+		if found[1] then
+			return vim.fs.dirname(found[1])
+		end
 	end
 	return vim.uv.cwd()
 end
@@ -68,7 +73,7 @@ local function parse_msbuild(output)
 end
 
 function M.dotnet_build()
-	local root = find_root({ "*.sln", "*.csproj" })
+	local root = find_root({ "%.slnx?$", "%.csproj$" })
 	run_build({
 		name = "dotnet build",
 		cmd = { "dotnet", "build", "/nologo", "/v:q", "/property:GenerateFullPaths=true" },
@@ -123,7 +128,7 @@ end
 
 function M.react_build(variant)
 	variant = variant or "typecheck"
-	local root = find_root({ "package.json" })
+	local root = find_root({ "^package%.json$" })
 
 	local cmd
 	if variant == "typecheck" then

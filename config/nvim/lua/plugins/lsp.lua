@@ -44,7 +44,9 @@ return {
 				"terraformls",
 				"tinymist",
 			},
-			automatic_installation = true,
+			-- Servers are enabled explicitly below. Automatic enabling would also
+			-- start every other Mason package with an LSP mode (e.g. stylua).
+			automatic_enable = false,
 		},
 	},
 	{
@@ -60,11 +62,8 @@ return {
 				lua_ls = {
 					settings = {
 						Lua = {
-							diagnostics = { globals = { "vim" } },
-							workspace = {
-								library = vim.api.nvim_get_runtime_file("", true),
-								checkThirdParty = false,
-							},
+							-- lazydev supplies the Neovim runtime and plugin library
+							workspace = { checkThirdParty = false },
 							telemetry = { enable = false },
 						},
 					},
@@ -91,7 +90,6 @@ return {
 						exportPdf = "onType",
 						formatterMode = "typstyle",
 					},
-					single_file_support = true,
 				},
 			}
 
@@ -106,15 +104,20 @@ return {
 					map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
 					map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
 					map("n", "gt", vim.lsp.buf.type_definition, "Go to type definition")
-					map("n", "gr", vim.lsp.buf.references, "Go to references")
+					-- nowait: don't pause for Neovim's default grn/gra/grr/gri/grt maps
+					vim.keymap.set("n", "gr", vim.lsp.buf.references, {
+						buffer = bufnr,
+						silent = true,
+						nowait = true,
+						desc = "Go to references",
+					})
 					map("n", "K", vim.lsp.buf.hover, "Hover documentation")
-					map("n", "<C-k>", vim.lsp.buf.signature_help, "Signature help")
+					map("n", "gK", vim.lsp.buf.signature_help, "Signature help")
 					map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
-					map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code action")
+					map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code action")
 				end,
 			})
 
-			vim.lsp.enable("roslyn_ls", false)
 			for server, config in pairs(servers) do
 				config.capabilities = capabilities
 				vim.lsp.config(server, config)

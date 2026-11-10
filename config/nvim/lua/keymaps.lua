@@ -32,23 +32,36 @@ map("n", "<leader>bd", "<CMD>bdelete<CR>", "Delete buffer")
 map("n", "<leader>bk", "<CMD>bdelete!<CR>", "Kill buffer (force)")
 
 -- Better Visual Indentation (keeps selection)
-map("v", "<", "<gv", "Indent left")
-map("v", ">", ">gv", "Indent right")
+-- These use "x" rather than "v" so they don't fire in Select mode, where typing
+-- must replace the snippet placeholder.
+map("x", "<", "<gv", "Indent left")
+map("x", ">", ">gv", "Indent right")
 
 -- Move visual lines up / down
-map("v", "J", ":m '>+1<CR>gv=gv", "Move selection down")
-map("v", "K", ":m '<-2<CR>gv=gv", "Move selection up")
+map("x", "J", ":m '>+1<CR>gv=gv", "Move selection down")
+map("x", "K", ":m '<-2<CR>gv=gv", "Move selection up")
 
 -- Clipboard & Blackhole Delete Helper
-map({ "n", "v" }, "<leader>d", '"_d', "Blackhole delete")
-map("v", "<leader>p", '"_dP', "Paste without replacing register")
+map({ "n", "x" }, "<leader>d", '"_d', "Blackhole delete")
+map("x", "<leader>p", '"_dP', "Paste without replacing register")
 map("n", "x", '"_x', "Delete character without register")
 
 -- Terminal
+local term_buf
 map("n", "<leader>tt", function()
+	local win = term_buf and vim.fn.bufwinid(term_buf) or -1
+	if win ~= -1 then
+		pcall(vim.api.nvim_win_close, win, false)
+		return
+	end
 	vim.cmd("botright 12split")
-	vim.cmd("terminal")
-	vim.cmd("startinsert")
+	if term_buf and vim.api.nvim_buf_is_valid(term_buf) then
+		vim.api.nvim_set_current_buf(term_buf)
+	else
+		vim.cmd.terminal()
+		term_buf = vim.api.nvim_get_current_buf()
+	end
+	vim.cmd.startinsert()
 end, "Toggle terminal")
 map("t", "<Esc><Esc>", [[<C-\><C-n>]], "Exit terminal insert mode")
 
@@ -101,12 +114,10 @@ map("n", "<leader>3", function() require("harpoon"):list():select(3) end, "Harpo
 map("n", "<leader>4", function() require("harpoon"):list():select(4) end, "Harpoon slot 4")
 
 -- Telescope
-local telescope_themes = require("telescope.themes")
-local telescope_builtin = require("telescope.builtin")
-
+-- Required inside the mappings so that Telescope stays lazy-loaded.
 local function dropdown(opts)
 	opts = opts or {}
-	return telescope_themes.get_dropdown(vim.tbl_extend("force", {
+	return require("telescope.themes").get_dropdown(vim.tbl_extend("force", {
 		winblend = 10,
 		previewer = false,
 		layout_strategy = "horizontal",
@@ -122,7 +133,7 @@ end
 
 local function helix_picker(opts)
 	opts = opts or {}
-	return telescope_themes.get_dropdown(vim.tbl_extend("force", {
+	return require("telescope.themes").get_dropdown(vim.tbl_extend("force", {
 		winblend = 10,
 		previewer = true,
 		layout_strategy = "horizontal",
@@ -135,11 +146,11 @@ local function helix_picker(opts)
 	}, opts))
 end
 
-map("n", "<leader>ff", function() telescope_builtin.find_files(helix_picker({ prompt_title = "Find Files" })) end, "Find files (preview)")
-map("n", "<leader><space>", function() telescope_builtin.find_files(helix_picker({ prompt_title = "Find Files" })) end, "Find files (preview)")
-map("n", "<leader>fg", function() telescope_builtin.live_grep(dropdown({ prompt_title = "Live Grep", previewer = true })) end, "Live grep")
+map("n", "<leader>ff", function() require("telescope.builtin").find_files(helix_picker({ prompt_title = "Find Files" })) end, "Find files (preview)")
+map("n", "<leader><space>", function() require("telescope.builtin").find_files(helix_picker({ prompt_title = "Find Files" })) end, "Find files (preview)")
+map("n", "<leader>fg", function() require("telescope.builtin").live_grep(dropdown({ prompt_title = "Live Grep", previewer = true })) end, "Live grep")
 map("n", "<leader>fw", function()
-	telescope_builtin.grep_string(dropdown({
+	require("telescope.builtin").grep_string(dropdown({
 		prompt_title = "Search Word",
 		word_match = "-w",
 		default_text = vim.fn.expand("<cword>"),
@@ -147,11 +158,11 @@ map("n", "<leader>fw", function()
 		previewer = true,
 	}))
 end, "Search word under cursor")
-map("n", "<leader>fb", function() telescope_builtin.buffers(dropdown({ prompt_title = "Buffers" })) end, "Buffers list")
-map("n", "<leader>fh", function() telescope_builtin.help_tags(dropdown({ prompt_title = "Help Tags" })) end, "Help tags")
-map("n", "<leader>fr", function() telescope_builtin.oldfiles(dropdown({ prompt_title = "Recent Files" })) end, "Recent files")
+map("n", "<leader>fb", function() require("telescope.builtin").buffers(dropdown({ prompt_title = "Buffers" })) end, "Buffers list")
+map("n", "<leader>fh", function() require("telescope.builtin").help_tags(dropdown({ prompt_title = "Help Tags" })) end, "Help tags")
+map("n", "<leader>fr", function() require("telescope.builtin").oldfiles(dropdown({ prompt_title = "Recent Files" })) end, "Recent files")
 map("n", "<leader>ft", "<CMD>TodoTelescope<CR>", "Find TODOs")
-map("n", "<leader>/", function() telescope_builtin.current_buffer_fuzzy_find(dropdown({ prompt_title = "Fuzzy Search Buffer" })) end, "Search buffer")
+map("n", "<leader>/", function() require("telescope.builtin").current_buffer_fuzzy_find(dropdown({ prompt_title = "Fuzzy Search Buffer" })) end, "Search buffer")
 
 -- Dotnet build & Utilities
 map("n", "<leader>b", function() require("configs.dotnet").dotnet_build() end, "Dotnet build")

@@ -17,6 +17,7 @@ return {
 	{
 		"ThePrimeagen/harpoon",
 		branch = "harpoon2",
+		lazy = true,
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = function()
 			require("harpoon"):setup()
@@ -24,7 +25,16 @@ return {
 	},
 	{
 		"nvim-telescope/telescope.nvim",
-		event = "VimEnter",
+		cmd = "Telescope",
+		init = function()
+			-- Load Telescope on the first vim.ui.select so ui-select can take over.
+			local original = vim.ui.select
+			vim.ui.select = function(...)
+				vim.ui.select = original
+				require("telescope")
+				return vim.ui.select(...)
+			end
+		end,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			{

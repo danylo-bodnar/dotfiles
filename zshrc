@@ -57,6 +57,10 @@ function zvm_after_init() {
     bindkey -M vicmd '^Y' fzf-cd-widget
 
     bindkey -M viins '^R' fzf-history-widget
+
+    # Keep Alt-C unbound; ~/.fzf.zsh binds it in both vi keymaps
+    bindkey -M viins '\ec' undefined-key
+    bindkey -M vicmd '\ec' undefined-key
 }
 
 zvm_after_init
@@ -133,35 +137,22 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-bindkey -r '\ec'
-
 # -----------------------------------------------------------------------------
 # macOS clipboard integration
 # -----------------------------------------------------------------------------
 
-function vi-yank-pbcopy {
-    zle vi-yank
+# Yanks go to the system clipboard. ZVM_SYSTEM_CLIPBOARD_ENABLED would also copy
+# deletes and changes, so this overrides the hook zsh-vi-mode calls after each.
+function zvm_clipboard_copy_buffer() {
+    [[ $funcstack[2] == zvm_yank ]] || return 0
     print -rn -- "$CUTBUFFER" | pbcopy
 }
 
-zle -N vi-yank-pbcopy
-bindkey -M vicmd 'y' vi-yank-pbcopy
-
-
-function vi-paste-system {
-    LBUFFER+=$(pbpaste)
+# zsh-vi-mode sets up vicmd keys on first use, replacing any bound earlier.
+function zvm_after_lazy_keybindings() {
+    bindkey -M vicmd 'p' zvm_paste_clipboard_after
+    bindkey -M vicmd 'P' zvm_paste_clipboard_before
 }
-
-zle -N vi-paste-system
-bindkey -M vicmd 'p' vi-paste-system
-
-
-function vi-paste-system-before {
-    LBUFFER=$(pbpaste)$LBUFFER
-}
-
-zle -N vi-paste-system-before
-bindkey -M vicmd 'P' vi-paste-system-before
 
 
 # -----------------------------------------------------------------------------
@@ -216,32 +207,77 @@ export DOTNET_ROOT="/usr/local/share/dotnet"
 export PATH="$DOTNET_ROOT:$PATH"
 
 
-# -----------------------------------------------------------------------------
-# Syntax highlighting (LAST)
-# -----------------------------------------------------------------------------
-source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-
 fbr() {
     local branch
     branch=$(git branch --all | grep -v HEAD | fzf | sed 's/.* //;s#remotes/[^/]*/##')
     [ -n "$branch" ] && git checkout "$branch"
 }
+
 fs() {
     local file line
     read -r file line <<<"$(fzf --ansi --disabled --bind 'change:reload:rg --line-number --no-heading --color=always {q} || true' --delimiter ':' | awk -F: '{print $1, $2}')"
     [ -n "$file" ] && nvim "+$line" "$file"
 }
 
-# Bind to a widget so it's reachable from any prompt, not just as a typed command
-frgl-widget() {
-    frgl
-    zle reset-prompt
+fco() {
+    local commit
+    commit=$(git log --oneline --color=always | fzf --ansi | cut -d' ' -f1)
+    [ -n "$commit" ] && git checkout "$commit"
 }
-zle -N frgl-widget
-bindkey '^F' frgl-widget    # Ctrl-F to launch live grep from anywhere
+
+
+# Delete local branches whose upstream remote branch is gone
+cleanup-branches() {
+    git rev-parse --is-inside-work-tree >/dev/null 2>&1 || {
+        echo "Error: Not inside a Git repository."
+        return 1
+    }
+
+    git fetch --prune || {
+        echo "Error: Git fetch failed. Aborting."
+        return 1
+    }
+
+    local branches
+    branches=(${(f)"$(git for-each-ref \
+        --format='%(refname:short) %(upstream:track)' refs/heads \
+        | awk '$2 == "[gone]" {print $1}')"})
+
+    if (( ${#branches[@]} == 0 )); then
+        echo "No branches with deleted upstreams found."
+        return 0
+    fi
+
+    echo "The following local branches have deleted upstreams:"
+    printf '  %s\n' "${branches[@]}"
+
+    echo
+    read -q "REPLY?Delete these branches? [y/N] "
+    echo
+
+    if [[ "$REPLY" != "y" ]]; then
+        echo "Aborted."
+        return 0
+    fi
+
+    local branch
+    for branch in "${branches[@]}"; do
+        git branch -D -- "$branch" || return 1
+    done
+
+    echo "Branch cleanup complete."
+}
+
 
 fenv() {
     env | fzf
 }
 
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+
+# -----------------------------------------------------------------------------
+# Syntax highlighting (LAST, after every zle -N)
+# -----------------------------------------------------------------------------
+source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

@@ -1,26 +1,16 @@
 [user]
-    name = Danylo Bodnar
-    email = danylobodnar96@gmail.com
-
-[core]
-	pager = delta
-
-[interactive]
-	diffFilter = delta --color-only
-
-[diff]
-	tool = nvimdiff
-	colorMoved = default
+	name = Danylo Bodnar
+	email = danylobodnar96@gmail.com
 
 [difftool]
-    prompt = false
+	prompt = false
 
 [pull]
 	rebase = true
 
 [rebase]
-	autosquash = true
 	autostash = true
+	autosquash = true
 
 [push]
 	default = current
@@ -56,19 +46,10 @@
 	# Repository
 	root = rev-parse --show-toplevel
 
-	# Compare with upstream
+	# Upstream
 	incoming = log HEAD..@{upstream}
-    outgoing = log @{upstream}..HEAD
+	outgoing = log @{upstream}..HEAD
 
-[delta]
-	navigate = true
-	light = false
-	side-by-side = false
-	features = corvus
-	wrap-max-lines = unlimited
-
-[merge]
-    conflictstyle = diff3
-
-[include]
-	path = ~/delta-themes.gitconfig
+	# Branch comparison
+	preview = "!f() { git diff main...$1; }; f"
+	brstat = "!f() { git diff main...$(git branch --show-current) --stat; }; f"
